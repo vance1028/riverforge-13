@@ -315,7 +315,7 @@ func (r *Runner) archiveOne(ctx context.Context, c candidate) FileRecord {
 		r.log("plan", item.Path, "ok", "dest="+dest)
 		return rec
 	}
-	if err := context.Background().Err(); err != nil {
+	if err := ctx.Err(); err != nil {
 		rec.Outcome = OutcomeSkipped
 		rec.Class = "Canceled"
 		rec.Reason = err.Error()
